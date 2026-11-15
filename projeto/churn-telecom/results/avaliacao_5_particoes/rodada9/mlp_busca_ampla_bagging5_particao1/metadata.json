@@ -1,0 +1,60 @@
+{
+  "model_id": "mlp_busca_ampla_bagging5_particao1",
+  "framework": "MLP",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "log",
+    "n_camadas": 2,
+    "largura": 443,
+    "activation": "tanh",
+    "alpha": 0.007871523990905186,
+    "learning_rate_init": 3.79960613836817e-05,
+    "batch_size": 128,
+    "patience": 30,
+    "early_stop_metric": "val_auroc",
+    "n_sementes": 5
+  },
+  "metrics": {
+    "ks": 0.53902175421897,
+    "mse": 0.13260082397550976,
+    "cross_entropy": 0.4135619783996937,
+    "auroc": 0.8475940468399865,
+    "threshold": 0.5,
+    "tp": 255,
+    "tn": 1174,
+    "fp": 119,
+    "fn": 213,
+    "precision": 0.6818181818181818,
+    "recall": 0.5448717948717948,
+    "f1": 0.6057007125890737,
+    "acuracia_limiar_05": 0.8114707552526973,
+    "limiar_validacao": 0.5,
+    "acuracia_limiar_validacao": 0.8114707552526973
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "mlp_busca_ampla_bagging5",
+    "particao": 1,
+    "algoritmo": "mlp",
+    "familia": "MLP",
+    "codificacao": "neural",
+    "transformacao": "log",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5321480461626549,
+      "auroc_validacao": 0.8449821114748022
+    },
+    "paciencia": {
+      "iteracoes_por_semente": [
+        36,
+        37,
+        39,
+        41,
+        39
+      ],
+      "segundos": 86.3
+    },
+    "etapa": "H_bagging_sementes"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model_id": "stab_busca_ampla_bagging5_particao3",
+  "framework": "STab",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "log",
+    "dim": 64,
+    "depth": 5,
+    "heads": 4,
+    "attn_dropout": 0.1374261933863056,
+    "ff_dropout": 0.24224390483273647,
+    "lr": 0.00012405548662902912,
+    "weight_decay": 0.007422642964536096,
+    "batch_size": 64,
+    "embedding": "compartilhada",
+    "scheduler": "none",
+    "max_grad_norm": 0.5,
+    "patience": 60,
+    "early_stop_metric": "val_auroc",
+    "n_sementes": 5
+  },
+  "metrics": {
+    "ks": 0.5380401372280722,
+    "mse": 0.13403186335572345,
+    "cross_entropy": 0.4096920448866879,
+    "auroc": 0.8509181589227993,
+    "threshold": 0.5,
+    "tp": 246,
+    "tn": 1167,
+    "fp": 126,
+    "fn": 222,
+    "precision": 0.6612903225806451,
+    "recall": 0.5256410256410257,
+    "f1": 0.5857142857142856,
+    "acuracia_limiar_05": 0.8023850085178875,
+    "limiar_validacao": 0.48000000000000004,
+    "acuracia_limiar_validacao": 0.7984099943214082
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "stab_busca_ampla_bagging5",
+    "particao": 3,
+    "algoritmo": "stab",
+    "familia": "STab",
+    "codificacao": "neural",
+    "transformacao": "log",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5359640442298337,
+      "auroc_validacao": 0.8392630788121093
+    },
+    "paciencia": {
+      "iteracoes_por_semente": [
+        77,
+        126,
+        182,
+        129,
+        75
+      ],
+      "segundos": 657.0
+    },
+    "etapa": "H_bagging_sementes"
+  }
+}

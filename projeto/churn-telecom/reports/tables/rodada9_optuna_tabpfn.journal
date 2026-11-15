@@ -316,3 +316,4 @@
 {"op_code":8,"worker_id":"12dc7c06-6c1f-4c85-8285-781dad9e989d-137435509854528","trial_id":24,"user_attr":{"auroc_folds":[0.8578275949945225,0.8534332398915767,0.8518633524943238]}}
 {"op_code":8,"worker_id":"12dc7c06-6c1f-4c85-8285-781dad9e989d-137435509854528","trial_id":24,"user_attr":{"iteracoes_folds":[null,null,null]}}
 {"op_code":6,"worker_id":"12dc7c06-6c1f-4c85-8285-781dad9e989d-137435509854528","trial_id":24,"state":1,"values":[0.8543747291268077],"datetime_complete":"2026-11-05T01:43:28.793524+00:00"}
+{"op_code":0,"worker_id":"dd1f7bef-ff4e-410d-9c09-f4efce9176fc-133440301752640","study_name":"tabpfn","directions":[2]}

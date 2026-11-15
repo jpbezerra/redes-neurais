@@ -1,0 +1,67 @@
+{
+  "model_id": "xgb_busca_ampla_bagging5_particao2",
+  "framework": "XGBoost",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "nenhuma",
+    "learning_rate": 0.042470207095941515,
+    "max_depth": 2,
+    "subsample": 0.5773980306679777,
+    "colsample_bytree": 0.4470699976032318,
+    "colsample_bylevel": 0.8322448750427618,
+    "colsample_bynode": 0.33275095088820406,
+    "min_child_weight": 0.14668369746150992,
+    "reg_lambda": 0.04200697382744179,
+    "reg_alpha": 1.06790545650231e-08,
+    "gamma": 1.9166425344177378,
+    "max_delta_step": 0.6288874565281316,
+    "scale_pos_weight": 1.4494063340675565,
+    "max_bin": 128,
+    "grow_policy": "depthwise",
+    "early_stopping_rounds": 400,
+    "n_sementes": 5
+  },
+  "metrics": {
+    "ks": 0.5588672734844429,
+    "mse": 0.13506705183224324,
+    "cross_entropy": 0.41481384792756315,
+    "auroc": 0.8536490041710459,
+    "threshold": 0.5,
+    "tp": 314,
+    "tn": 1104,
+    "fp": 189,
+    "fn": 154,
+    "precision": 0.6242544731610338,
+    "recall": 0.6709401709401709,
+    "f1": 0.646755921730175,
+    "acuracia_limiar_05": 0.8052243043725156,
+    "limiar_validacao": 0.55,
+    "acuracia_limiar_validacao": 0.807495741056218
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "xgb_busca_ampla_bagging5",
+    "particao": 2,
+    "algoritmo": "xgb",
+    "familia": "XGBoost",
+    "codificacao": "arvores",
+    "transformacao": "nenhuma",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5528696106887662,
+      "auroc_validacao": 0.8531858453941599
+    },
+    "paciencia": {
+      "iteracoes_por_semente": [
+        1834,
+        1620,
+        2084,
+        1870,
+        1386
+      ],
+      "segundos": 5.9
+    },
+    "etapa": "H_bagging_sementes"
+  }
+}

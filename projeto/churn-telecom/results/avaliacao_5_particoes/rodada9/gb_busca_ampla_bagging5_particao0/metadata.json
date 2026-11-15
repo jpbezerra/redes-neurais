@@ -1,0 +1,58 @@
+{
+  "model_id": "gb_busca_ampla_bagging5_particao0",
+  "framework": "Gradient Boosting",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "nenhuma",
+    "learning_rate": 0.007253621032963717,
+    "max_depth": 2,
+    "min_samples_leaf": 1,
+    "subsample": 0.5774490467917608,
+    "max_features": "sqrt",
+    "early_stopping_rounds": 400,
+    "n_sementes": 5
+  },
+  "metrics": {
+    "ks": 0.5117942768754834,
+    "mse": 0.13927413077740433,
+    "cross_entropy": 0.4269504214429722,
+    "auroc": 0.8361641580899122,
+    "threshold": 0.5,
+    "tp": 238,
+    "tn": 1168,
+    "fp": 125,
+    "fn": 230,
+    "precision": 0.6556473829201102,
+    "recall": 0.5085470085470085,
+    "f1": 0.5728038507821901,
+    "acuracia_limiar_05": 0.7984099943214082,
+    "limiar_validacao": 0.46,
+    "acuracia_limiar_validacao": 0.7955706984667802
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "gb_busca_ampla_bagging5",
+    "particao": 0,
+    "algoritmo": "gb",
+    "familia": "Gradient Boosting",
+    "codificacao": "arvores",
+    "transformacao": "nenhuma",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5489245372316307,
+      "auroc_validacao": 0.85367732476361
+    },
+    "paciencia": {
+      "iteracoes_por_semente": [
+        1303,
+        1166,
+        1516,
+        1419,
+        1489
+      ],
+      "segundos": 58.3
+    },
+    "etapa": "H_bagging_sementes"
+  }
+}

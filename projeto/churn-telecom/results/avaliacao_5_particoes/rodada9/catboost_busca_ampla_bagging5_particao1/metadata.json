@@ -1,0 +1,62 @@
+{
+  "model_id": "catboost_busca_ampla_bagging5_particao1",
+  "framework": "CatBoost",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "faixas_adiciona",
+    "learning_rate": 0.1006158366064435,
+    "depth": 3,
+    "l2_leaf_reg": 0.22594905112299543,
+    "random_strength": 0.039784923687638404,
+    "bagging_temperature": 4.257150315762057,
+    "border_count": 128,
+    "one_hot_max_size": 2,
+    "auto_class_weights": null,
+    "grow_policy": "SymmetricTree",
+    "early_stopping_rounds": 200,
+    "n_sementes": 5
+  },
+  "metrics": {
+    "ks": 0.528799056061237,
+    "mse": 0.1344898269998748,
+    "cross_entropy": 0.41710075950444275,
+    "auroc": 0.8439295086626873,
+    "threshold": 0.5,
+    "tp": 252,
+    "tn": 1169,
+    "fp": 124,
+    "fn": 216,
+    "precision": 0.6702127659574468,
+    "recall": 0.5384615384615384,
+    "f1": 0.5971563981042654,
+    "acuracia_limiar_05": 0.8069278818852924,
+    "limiar_validacao": 0.48000000000000004,
+    "acuracia_limiar_validacao": 0.8069278818852924
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "catboost_busca_ampla_bagging5",
+    "particao": 1,
+    "algoritmo": "catboost",
+    "familia": "CatBoost",
+    "codificacao": "arvores",
+    "transformacao": "faixas_adiciona",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5283171547812503,
+      "auroc_validacao": 0.8443607293090495
+    },
+    "paciencia": {
+      "iteracoes_por_semente": [
+        146,
+        243,
+        53,
+        90,
+        157
+      ],
+      "segundos": 8.6
+    },
+    "etapa": "H_bagging_sementes"
+  }
+}

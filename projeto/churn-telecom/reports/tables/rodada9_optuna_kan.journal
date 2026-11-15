@@ -492,3 +492,4 @@
 {"op_code":8,"worker_id":"8b5ad154-041b-45b0-921e-cfe3292383f5-137435509854528","trial_id":24,"user_attr":{"auroc_folds":[0.858956177250297,0.8475172845185653,0.8491018182239732]}}
 {"op_code":8,"worker_id":"8b5ad154-041b-45b0-921e-cfe3292383f5-137435509854528","trial_id":24,"user_attr":{"iteracoes_folds":[16,17,21]}}
 {"op_code":6,"worker_id":"8b5ad154-041b-45b0-921e-cfe3292383f5-137435509854528","trial_id":24,"state":1,"values":[0.8518584266642786],"datetime_complete":"2026-11-05T00:56:08.199346+00:00"}
+{"op_code":0,"worker_id":"35f6ddf3-69d2-4d32-9685-369bde2c3976-133440301752640","study_name":"kan","directions":[2]}

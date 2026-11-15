@@ -456,6 +456,26 @@ interno) é treinada com 5 sementes por partição e combinada pela média dos
 logits (`{alg}_busca_ampla_bagging5`). Os ensembles da etapa G passam a
 considerar esses modelos também.
 
+**Resultados da etapa H** (3ª execução no Kaggle, versão 15; 5 sementes vs. 1,
+mesmas partições):
+
+| Algoritmo | 5 sementes | 1 semente | Δ KS | IC 95% |
+|---|---|---|---|---|
+| MLP | 0,5434 | 0,5436 | −0,000 | [−0,003, +0,003] |
+| KAN | 0,5423 | 0,5367 | **+0,006** | **[+0,002, +0,009]** |
+| STab | 0,5386 | 0,5396 | −0,001 | [−0,006, +0,004] |
+| XGBoost | 0,5378 | 0,5346 | +0,003 | [−0,003, +0,009] |
+| TabKAN | 0,5367 | 0,5343 | +0,002 | [−0,004, +0,009] |
+| CatBoost | 0,5352 | 0,5372 | −0,002 | [−0,006, +0,002] |
+| GB | 0,5350 | 0,5349 | +0,000 | [−0,003, +0,004] |
+
+- Só o KAN (o mais instável entre sementes) melhora fora do ruído, e mesmo
+  assim fica abaixo do MLP. Com 7 testes, um falso positivo é esperado.
+- O melhor modelo não muda: **MLP da busca ampla, KS 0,5436**. O bagging não
+  passa do teto de ~0,54, e este era o último experimento previsto.
+- Os ensembles da etapa G já existiam da execução anterior e não foram
+  recalculados com os membros `_bagging5`.
+
 ### Referências: regressão logística e sorte da divisão
 
 `python -m churn_telecom.referencia` (local, CPU, poucos minutos):
