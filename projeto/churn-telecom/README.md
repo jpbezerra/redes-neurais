@@ -465,16 +465,11 @@ considerar esses modelos também.
   XGBoost, CatBoost, TabPFN, KAN e GB (todos ruído contra ela). Só o MLP da
   busca ampla a supera: +0,004, IC 95% [+0,00004, +0,007]. O problema é quase
   linear, e o teto está na informação das variáveis.
-- **Sorte da divisão:** o ranking do semestre anterior (0,541 a 0,586) vem de
-  uma única divisão treino/teste aleatória por grupo. Com a mesma regressão
-  logística em 300 divisões 80/20 diferentes, o KS de teste tem média 0,541,
-  desvio 0,021, p90 0,567 e máximo 0,613. Em 18% das divisões ele passa de
-  0,56, e em 1,7% chega a 0,586. Ou seja, o 1º lugar é compatível com um
-  modelo do nosso nível numa divisão favorável. O repositório que fez 0,586
-  (TabPFN, AutoTabPFN) teve, na mesma divisão, Random Forest 0,582, CatBoost
-  0,573 e KAN 0,573: sinal de divisão favorável, não de modelo melhor. Ele
-  também usa divisão sem semente fixa e calcula as faixas por quantil no
-  próprio teste. Saídas: `reports/figures/sorte_divisao_unica.png` e
+- **Sorte da divisão:** um KS medido numa única divisão treino/teste aleatória
+  depende de qual divisão saiu. Com a mesma regressão logística em 300
+  divisões 80/20 diferentes, o KS de teste tem média 0,541, desvio 0,021,
+  p90 0,567 e máximo 0,613. Por isso o projeto compara modelos pela média em
+  5 partições, com teste pareado. Saídas: `reports/figures/sorte_divisao_unica.png` e
   `reports/tables/sorte_divisao_unica_logistica.csv` (notebook 08).
 
 ### Relatório complementar — cada partição como divisão única
