@@ -503,11 +503,11 @@ divisão só. É complementar ao relatório principal e só acrescenta arquivos
   modelo de maior AUROC de validação em cada partição tem KS de teste 0,514,
   0,545, **0,562**, 0,526 e 0,534 (média 0,536).
 - **Melhor de cada algoritmo, partição a partição:** a partição 2 é a mais
-  favorável para quase todos. MLP 0,569; GB, regressão logística e STab 0,562;
+  favorável para quase todos. MLP 0,569; regressão logística e STab 0,562;
   CatBoost e ensemble 0,560. Na partição 0, todos ficam entre 0,51 e 0,52.
 - **Maior KS de teste por algoritmo**, entre todas as configurações e partições
-  (escolhido olhando o teste, otimista): MLP 0,569, ensemble 0,564, STab
-  0,563, GB/CatBoost/XGB 0,562.
+  (escolhido olhando o teste, otimista): MLP 0,571 (bagging), STab 0,565
+  (bagging), ensemble 0,564, GB/CatBoost/XGB/regressão logística 0,562.
 
 ### Análise — melhor de cada algoritmo
 
