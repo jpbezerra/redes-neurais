@@ -1,0 +1,17 @@
+modelo,topo,clientes_contatados,churns_achados,precisao,recall,lift
+KAN (5 sementes),0.05,88.0,75.6,0.859,0.162,3.233
+KAN (5 sementes),0.1,176.0,135.4,0.769,0.289,2.895
+KAN (5 sementes),0.2,352.0,236.2,0.671,0.505,2.525
+KAN (5 sementes),0.3,528.0,315.2,0.597,0.674,2.246
+MLP (busca ampla),0.05,88.0,77.4,0.88,0.165,3.31
+MLP (busca ampla),0.1,176.0,135.4,0.769,0.289,2.895
+MLP (busca ampla),0.2,352.0,237.6,0.675,0.508,2.54
+MLP (busca ampla),0.3,528.0,313.6,0.594,0.67,2.235
+Regressão logística,0.05,88.0,77.2,0.877,0.165,3.301
+Regressão logística,0.1,176.0,135.0,0.767,0.288,2.886
+Regressão logística,0.2,352.0,237.2,0.674,0.507,2.536
+Regressão logística,0.3,528.0,311.4,0.59,0.665,2.219
+XGBoost (busca ampla),0.05,88.0,76.0,0.864,0.162,3.25
+XGBoost (busca ampla),0.1,176.0,136.2,0.774,0.291,2.912
+XGBoost (busca ampla),0.2,352.0,236.2,0.671,0.505,2.525
+XGBoost (busca ampla),0.3,528.0,312.4,0.592,0.668,2.226

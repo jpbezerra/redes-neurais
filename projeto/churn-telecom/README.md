@@ -1,6 +1,6 @@
 # Projeto Final — Previsão de Churn em Telecom
 
-**Status:** rodadas 1–9 executadas (falta a etapa H, bagging de sementes). Melhor
+**Status:** rodadas 1–9 executadas, incluindo a etapa H (bagging de sementes). Melhor
 KS médio em 5 partições: 0,544 (MLP da busca ampla); a regressão logística chega a 0,540. Rodada 8 em
 `notebooks/07_rodada8_paciencia_kaggle.ipynb` (ver seção "Rodada 8"). A
 comparação do melhor de cada algoritmo fica em `notebooks/08_analise_resultados.ipynb`.
@@ -508,6 +508,22 @@ divisão só. É complementar ao relatório principal e só acrescenta arquivos
 - **Maior KS de teste por algoritmo**, entre todas as configurações e partições
   (escolhido olhando o teste, otimista): MLP 0,571 (bagging), STab 0,565
   (bagging), ensemble 0,564, GB/CatBoost/XGB/regressão logística 0,562.
+
+### Curva de aprendizado e lift
+
+`python -m churn_telecom.curva_aprendizado` (local, CPU, ~15 min). Saídas:
+`reports/tables/curva_aprendizado_*.csv`, `lift_*.csv` e as figuras
+`curva_aprendizado_ks.png` e `lift_por_faixa_de_risco.png`.
+
+- **Curva de aprendizado** (regressão logística e MLP da busca ampla, 20% a
+  100% do treino sem cópias, mesmas validação e teste): o KS sobe até ~2.800
+  clientes (MLP 0,530 → 0,544) e fica plano daí em diante (MLP 80% → 100%:
+  −0,001, IC 95% [−0,019, +0,018]; logística 0,545 → 0,540). Mais dados do
+  mesmo tipo não devem subir o KS: o teto está na informação das variáveis.
+- **Lift** (predições salvas dos modelos oficiais, sem retreino): contatando os
+  10% de maior risco, o MLP acha 29% dos churns (lift 2,9×); nos 20%, 51%
+  (2,5×); nos 30%, 67% (2,2×). Precisão nos 5% de maior risco: 88%. MLP,
+  logística, KAN e XGBoost ficam a ±0,01 de recall um do outro.
 
 ### Análise — melhor de cada algoritmo
 
