@@ -20,7 +20,7 @@ notebook em `notebooks/00_eda.ipynb`.
 `src/churn_telecom/data.py` implementa o particionamento em 3 etapas exigido
 pelo enunciado: split por classe (50/25/25), reamostragem com repetição da
 classe minoritária **só em treino e validação** (teste sempre com a
-distribuição real, ~73.5%/26.5%), recombinação e embaralhamento.
+distribuição real, ~73.4%/26.6%), recombinação e embaralhamento.
 `assert_sem_vazamento` confere que nenhuma linha original aparece em mais de
 uma partição.
 
@@ -38,8 +38,8 @@ Notebook: `notebooks/01_data_pipeline.ipynb`.
 ## Baselines (baselines)
 
 MLP (1 camada, 10 unidades — navalha de Occam) + Gradient Boosting + XGBoost,
-cada um nas duas estratégias de balanceamento (oversampling vs.
-class_weight/scale_pos_weight), avaliados pela métrica principal (KS, com
+GB e XGBoost nas duas estratégias de balanceamento (oversampling vs.
+class_weight/scale_pos_weight) e o MLP só com oversampling, avaliados pela métrica principal (KS, com
 curva no estilo do enunciado) e pelas secundárias.
 
 **Nota de ambiente:** o MLP usa `sklearn.neural_network.MLPClassifier` em
@@ -53,9 +53,8 @@ controle de arquitetura for necessário mais adiante, reavaliar PyTorch
 rodando no Kaggle.
 
 **Resultado:** KS entre 0.51 e 0.52 em teste real (nunca balanceado
-artificialmente), AUROC ~0.83, convergente entre as 3 famílias de modelo —
-consistente com benchmarks publicados para este dataset, auditado contra
-vazamento (ver `notebooks/02_baselines.ipynb`, seção 3).
+artificialmente), AUROC ~0.83, convergente entre as 3 famílias de modelo,
+auditado contra vazamento (ver `notebooks/02_baselines.ipynb`, seção 3).
 
 Notebook: `notebooks/02_baselines.ipynb`.
 
@@ -94,7 +93,7 @@ validação (+0.0046), mas o ganho **não se confirmou no teste** — o modelo
 com a feature teve KS=0.516, abaixo do baseline puro da baselines (KS=0.524).
 Mesmo padrão de ruído de validação já visto na busca de hiperparâmetros. Nenhuma feature
 derivada foi incorporada à referência do projeto — o baseline
-`gb_churn_baseline_oversample` da baselines continua sendo o melhor resultado.
+`gb_churn_baseline_oversample` da baselines continuou sendo a referência desta etapa (superado nas rodadas seguintes).
 
 Notebook: `notebooks/04_feature_engineering.ipynb`.
 
@@ -145,10 +144,9 @@ PyTorch instalado; o treino de verdade só roda no Kaggle:
   época).
 - **`models/kan.py`** — wrapper do `pykan` real, usando a API nativa
   (`width`, `grid`, `k`).
-- **`models/tabkan.py`** — wrapper do pacote `tabkan`; a API exata não
-  pôde ser inspecionada aqui (não instala neste ambiente) — assume
-  convenção sklearn-like (`fit`/`predict_proba`), **a confirmar e ajustar
-  no Kaggle** se divergir.
+- **`models/tabkan.py`** — wrapper do pacote `tabkan`; expõe
+  `ChebyshevKAN(layers, orders)` (sem classificador estilo sklearn); o wrapper
+  treina com Adam e early stopping (ajustado após a primeira execução no Kaggle).
 - **`models/mitra.py`** — via `autogluon.tabular[mitra]` (o Mitra real da
   Amazon), já que o pacote `mitra` isolado do PyPI é uma lib de álgebra
   linear não relacionada (outra colisão de nome, ver smoke test).
@@ -353,10 +351,12 @@ Resultados (branch `results/churn-tabpfn25-catboost-gb100`):
 - CatBoost sem cópias vs. XGB sem cópias: −0,006 (efeito real, pior).
 - GB com 100 trials: o AUROC de validação subiu de 0,8541 para 0,8549, mas
   o KS no teste mudou −0,0005 (ruído).
-- O TabPFN 2.5 não rodou: a versão atual do pacote exige o `TABPFN_TOKEN`
-  (chave de https://ux.priorlabs.ai), não o `HF_TOKEN`. Ele foi movido para
-  uma etapa própria (rodada 7b, branch `results/churn-tabpfn25`), que roda
-  quando o segredo existir.
+- O TabPFN 2.5 não rodou na rodada 7: a versão atual do pacote exige o
+  `TABPFN_TOKEN` (chave de https://ux.priorlabs.ai), não o `HF_TOKEN`. Ele foi
+  movido para uma etapa própria (rodada 7b, branch `results/churn-tabpfn25`) e
+  rodou depois que o segredo foi configurado: 8 estimadores one-hot KS 0,5356
+  (AUROC 0,8472), ordinal 0,5354, empatado com o TabPFN v2 (0,5364); ver
+  `rodada7b_resumo.csv`.
 
 ### Rodada 8 — paciência em todos os algoritmos (orientação do professor)
 
@@ -391,7 +391,7 @@ partições, sem falhas, nenhum teto de épocas/árvores atingido):
   ~6–8, STab ~11–37) e o boosting em 50–130 árvores (CatBoost ~430).
 - **Melhor KS médio do projeto: 0,5409** (MLP Optuna + `log1p(TotalCharges)`),
   seguido de XGB Optuna + faixas (0,5397). Contra o melhor anterior
-  (XGB sem cópias, 0,5387): **+0,002, IC 95% [−0,008, +0,012] — ruído**. Com 41
+  (XGB sem cópias, 0,5387): **+0,002, IC 95% [−0,007, +0,012] — ruído**. Com 41
   configurações, o 1º lugar também é favorecido pela sorte de partição.
 - Efeitos dentro da rodada fora do ruído: log no MLP (+0,014 [+0,009, +0,019])
   e no TabKAN (+0,005), faixas acrescentadas no TabKAN (+0,006), Optuna no
@@ -441,7 +441,7 @@ precisar de 2–3 execuções no Kaggle, cada uma continuando de onde a anterior
 - **Treinar sem as cópias do oversampling** foi escolhido pelas 6 buscas e é o
   achado mais consistente: 100% dos 20% melhores trials de cada algoritmo usam
   treino sem cópias, 0% a duplicação. Parada pelo AUROC de validação venceu a
-  cross-entropy nas 3 redes. As árvores preferem profundidade 2 (o problema é
+  cross-entropy nas 3 redes. GB e XGBoost escolheram profundidade 2 e o CatBoost, 3 (o problema é
   quase aditivo).
 - Hiperparâmetros que mais importam (fANOVA): regularização — `alpha` no MLP
   (62%), `weight_decay` no TabKAN (64%), `l2_leaf_reg` no CatBoost (46%); `lr`
@@ -547,16 +547,17 @@ seção estão na rodada 5.
 
 ### Onde estamos (o teto atual)
 
-- Todos os modelos convergem para **AUROC ≈ 0.84 e KS ≈ 0.53** (5 partições),
-  de árvores a transformers e modelos pré-treinados (TabPFN, Mitra).
+- Todos os modelos convergem para **AUROC ≈ 0.847 e KS ≈ 0.54** (5 partições),
+  de árvores a transformers e modelos pré-treinados (TabPFN). O Mitra só foi
+  avaliado na partição 0 (KS 0,533 sem duplicatas; ver documentação).
 - **Acurácia no teste** (distribuição real, 73,4% de não-churn):
   - **73,4%** chutando sempre "não cancela";
-  - **71–78%** no limiar 0.5 — baixo de propósito, porque o treino
+  - **72–77%** no limiar 0.5 (modelos treinados com duplicação) — baixo de propósito, porque o treino
     balanceado faz os modelos marcarem muito churn (recall ~75%);
-  - **~80,5%** com o limiar escolhido na validação para maximizar acurácia
-    (MLP Optuna, Mitra, TabKAN e ensembles empatados);
-  - **80,6%** de teto escolhendo o limiar no próprio teste (só referência).
-- Quinze configurações diferentes empatando no mesmo lugar indicam que o
+  - **80,0–80,7%** com o limiar escolhido na validação para maximizar acurácia
+    (todos os modelos competitivos empatados);
+  - **80,4–80,9%** de teto escolhendo o limiar no próprio teste (só referência).
+- Dezenas de configurações diferentes empatando no mesmo lugar indicam que o
   limite está na **informação das 19 variáveis**, não na escolha do modelo.
   Como o projeto se mantém no dataset do enunciado (ver "Dados externos"),
   as melhorias abaixo trabalham dentro desse limite.
@@ -685,9 +686,10 @@ python3 src/churn_telecom/metrics.py          # self-test do KS
 PYTHONPATH=src python3 -m churn_telecom.rodada8  # self-check (GB com paciencia + transformacoes)
 PYTHONPATH=src python3 -m churn_telecom.busca_ampla  # self-check (busca ampla com CV + retomada)
 python3 scripts/make_rodada8_notebooks.py     # gera notebooks 07 (Kaggle) e 08 (analise)
+python3 scripts/make_modelos_melhorados_notebook.py  # gera notebooks/06_modelos_melhorados.ipynb (Kaggle)
 
 # No Kaggle (apos subir os datasets, ver secao acima):
-python3 scripts/treina_modelos_avancados_kaggle.py   # ou rode notebooks/06_modelos_avancados_kaggle.ipynb celula a celula
+python3 scripts/treina_modelos_avancados_kaggle.py   # ou rode notebooks/05_modelos_avancados_kaggle.ipynb celula a celula
 ```
 
 ## Convenções
