@@ -28,7 +28,13 @@ treino e identico ao das execucoes ja registradas em results/):
 - `scheduler="plateau"`: divide o lr por 2 quando a validacao estagna;
 - `max_grad_norm`: gradient clipping;
 - `pos_weight`: peso da classe positiva na BCE — permite treinar no treino
-  SEM duplicatas do oversampling.
+  SEM duplicatas do oversampling;
+- `modulador_espacial=True`: o STab como descrito na aula do professor
+  (Aula-Modelos-FT-Transformer-Stab.pdf, "Spatial-Tabular Transformer"): sem
+  token [CLS], o Modulador Espacial de Canais substitui a FFN
+  (X_mod = s . GELU(W X + b) + X, s = sigmoid de uma projecao do mapa de
+  features achatado) e a decisao vem de uma MLP sobre os tokens achatados.
+  Sem essa opcao o modelo e um FT-Transformer simples (com [CLS]).
 
 So importa torch dentro das funcoes (lazy import) para o modulo poder ser
 importado neste ambiente mesmo sem torch instalado — o treino de verdade
@@ -59,6 +65,7 @@ class STabHyperparams:
     scheduler: str = "none"                # 'none' | 'plateau'
     max_grad_norm: float | None = None
     pos_weight: float | None = None
+    modulador_espacial: bool = False       # STab da aula: Modulador Espacial de Canais, sem [CLS], flatten
 
 
 def _build_model(n_features: int, hp: "STabHyperparams"):
@@ -104,7 +111,54 @@ def _build_model(n_features: int, hp: "STabHyperparams"):
             logit = self.head(encoded[:, 0, :]).squeeze(-1)
             return logit
 
+    class CamadaSTab(nn.Module):
+        """Atencao entre variaveis + Modulador Espacial de Canais no lugar da FFN
+        (Aula-Modelos-FT-Transformer-Stab): X_mod = s . GELU(W_espacial X + b) + X,
+        com s = sigmoid(Linear(flatten(X))) um ganho por canal de cada variavel."""
+
+        def __init__(self, n: int, dim: int, hp: STabHyperparams):
+            super().__init__()
+            self.attn = nn.MultiheadAttention(dim, hp.heads, dropout=hp.attn_dropout, batch_first=True)
+            self.norm1, self.norm2 = nn.LayerNorm(dim), nn.LayerNorm(dim)
+            self.w_espacial = nn.Linear(dim, dim)
+            # gargalo (n*dim -> 64 -> n*dim): a projecao cheia teria milhoes de pesos para ~3,5 mil linhas
+            self.ganho = nn.Sequential(nn.Linear(n * dim, 64), nn.GELU(), nn.Linear(64, n * dim))
+            self.drop = nn.Dropout(hp.ff_dropout)
+
+        def forward(self, x):
+            x = self.norm1(x + self.attn(x, x, x, need_weights=False)[0])
+            s = torch.sigmoid(self.ganho(x.flatten(1))).view_as(x)
+            return self.norm2(s * self.drop(nn.functional.gelu(self.w_espacial(x))) + x)
+
+    class STabModulador(nn.Module):
+        """STab da aula: SEM token [CLS]; as n variaveis (n x dim) sao achatadas
+        (spatial flattening) e uma MLP (n*dim -> 16 -> 1) decide."""
+
+        def __init__(self, n: int, hp: STabHyperparams):
+            super().__init__()
+            self.por_feature = hp.embedding == "por_feature"
+            if self.por_feature:
+                self.feat_weight = nn.Parameter(torch.randn(n, hp.dim) * 0.02)
+                self.feat_bias = nn.Parameter(torch.zeros(n, hp.dim))
+            else:
+                self.token_proj = nn.Linear(1, hp.dim)
+                self.pos_embed = nn.Parameter(torch.randn(1, n, hp.dim) * 0.02)
+            self.camadas = nn.ModuleList([CamadaSTab(n, hp.dim, hp) for _ in range(hp.depth)])
+            self.head = nn.Sequential(nn.Linear(n * hp.dim, 16), nn.GELU(), nn.Dropout(hp.ff_dropout),
+                                      nn.Linear(16, 1))
+
+        def forward(self, x):
+            if self.por_feature:
+                z = x.unsqueeze(-1) * self.feat_weight + self.feat_bias
+            else:
+                z = self.token_proj(x.unsqueeze(-1)) + self.pos_embed
+            for c in self.camadas:
+                z = c(z)
+            return self.head(z.flatten(1)).squeeze(-1)
+
     torch.manual_seed(hp.seed)
+    if hp.modulador_espacial:
+        return STabModulador(n_features, hp)
     return STabEncoder(n_features, hp)
 
 

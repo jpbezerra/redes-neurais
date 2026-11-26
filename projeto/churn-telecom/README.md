@@ -139,6 +139,11 @@ PyTorch instalado; o treino de verdade só roda no Kaggle:
   `U`, `cases` e `sample_size` do enunciado não têm definição padrão
   publicamente disponível — documentados como não implementados em vez de
   inventar um significado.
+  Por padrão é um FT-Transformer simples (com `[CLS]`). O STab da aula do
+  professor (*Aula-Modelos-FT-Transformer-Stab.pdf*: Modulador Espacial de
+  Canais no lugar da FFN, sem `[CLS]`, tokens achatados) é a opção
+  `modulador_espacial=True`; `python -m churn_telecom.stab_modulador` treina
+  duas configurações nas 5 partições (rodada 9, ainda não executada).
 - **`models/tabpfn.py`** — wrapper do pacote `tabpfn` real (confirmado no
   smoke test). Sem curva de treino (é in-context learning, não treino por
   época).
@@ -658,8 +663,10 @@ churn-telecom/
 │   ├── relatorio.py       # melhor configuracao de cada algoritmo (tabela + figura)
 │   ├── referencia.py      # regressao logistica de referencia + simulacao da sorte da divisao
 │   ├── particao_unica.py  # relatorio complementar: cada particao como divisao unica
+│   ├── stab_modulador.py  # STab da aula (modulador espacial) nas 5 particoes
+│   ├── auditorias.py      # KS recalculado sem artefato de empates + equidade por grupo
 │   └── models/            # mlp, boosting (GB/XGBoost/CatBoost), stab, tabkan, kan, tabpfn, mitra
-├── scripts/                # geradores de notebook + runners (não versionado, ver .gitignore)
+├── scripts/                # geradores de notebook + runners (versionados)
 ├── notebooks/
 ├── results/                # artefatos de experimento (model-saver)
 └── reports/{figures,tables}
@@ -686,6 +693,7 @@ python3 src/churn_telecom/metrics.py          # self-test do KS
 PYTHONPATH=src python3 -m churn_telecom.rodada8  # self-check (GB com paciencia + transformacoes)
 PYTHONPATH=src python3 -m churn_telecom.busca_ampla  # self-check (busca ampla com CV + retomada)
 python3 scripts/make_rodada8_notebooks.py     # gera notebooks 07 (Kaggle) e 08 (analise)
+python3 scripts/make_stab_mitra_notebook.py    # gera notebooks/09_stab_modulador_mitra_kaggle.ipynb (Kaggle, GPU): STab da aula + Mitra em 5 particoes
 python3 scripts/make_modelos_melhorados_notebook.py  # gera notebooks/06_modelos_melhorados.ipynb (Kaggle)
 
 # No Kaggle (apos subir os datasets, ver secao acima):
