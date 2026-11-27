@@ -1,0 +1,50 @@
+{
+  "model_id": "mitra_sem_copias_particao3",
+  "framework": "Mitra",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "nenhuma",
+    "time_limit_segundos": 900,
+    "num_gpus": 1,
+    "max_memory_usage_ratio": 1.5,
+    "seed": 3,
+    "n_estimators": null,
+    "fine_tune_steps": null
+  },
+  "metrics": {
+    "ks": 0.5380004759355107,
+    "mse": 0.1339295828241436,
+    "cross_entropy": 0.4071023599236556,
+    "auroc": 0.8514882900033712,
+    "threshold": 0.5,
+    "tp": 244,
+    "tn": 1177,
+    "fp": 116,
+    "fn": 224,
+    "precision": 0.6777777777777778,
+    "recall": 0.5213675213675214,
+    "f1": 0.5893719806763286,
+    "acuracia_limiar_05": 0.8069278818852924,
+    "limiar_validacao": 0.46,
+    "acuracia_limiar_validacao": 0.8063600227143668
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "mitra_sem_copias",
+    "particao": 3,
+    "algoritmo": "mitra",
+    "familia": "Mitra",
+    "codificacao": "neural",
+    "transformacao": "nenhuma",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5342893737857812,
+      "auroc_validacao": 0.836368811414236
+    },
+    "paciencia": {
+      "sem_epocas": "AutoGluon/Mitra (fine-tuning interno)"
+    },
+    "etapa": "K_mitra_5_particoes"
+  }
+}

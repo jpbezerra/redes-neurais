@@ -1,0 +1,61 @@
+{
+  "model_id": "stab_modulador_espacial_particao2",
+  "framework": "STab",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "log",
+    "dim": 64,
+    "depth": 5,
+    "heads": 4,
+    "attn_dropout": 0.1374261933863056,
+    "ff_dropout": 0.24224390483273647,
+    "lr": 0.00012405548662902912,
+    "weight_decay": 0.007422642964536096,
+    "batch_size": 64,
+    "embedding": "compartilhada",
+    "scheduler": "none",
+    "max_grad_norm": 0.5,
+    "patience": 60,
+    "early_stop_metric": "val_auroc",
+    "modulador_espacial": true
+  },
+  "metrics": {
+    "ks": 0.5481587244928312,
+    "mse": 0.13518890704110406,
+    "cross_entropy": 0.4188052251272734,
+    "auroc": 0.8471709930526636,
+    "threshold": 0.5,
+    "tp": 285,
+    "tn": 1128,
+    "fp": 165,
+    "fn": 183,
+    "precision": 0.6333333333333333,
+    "recall": 0.6089743589743589,
+    "f1": 0.6209150326797385,
+    "acuracia_limiar_05": 0.8023850085178875,
+    "limiar_validacao": 0.52,
+    "acuracia_limiar_validacao": 0.8006814310051107
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "stab_modulador_espacial",
+    "particao": 2,
+    "algoritmo": "stab",
+    "familia": "STab",
+    "codificacao": "neural",
+    "transformacao": "log",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5428232428371432,
+      "auroc_validacao": 0.8519588017832261
+    },
+    "paciencia": {
+      "epocas_treinadas": 69,
+      "melhor_epoca": 9,
+      "teto_atingido": false,
+      "segundos": 59.6
+    },
+    "etapa": "J_stab_modulador_espacial"
+  }
+}

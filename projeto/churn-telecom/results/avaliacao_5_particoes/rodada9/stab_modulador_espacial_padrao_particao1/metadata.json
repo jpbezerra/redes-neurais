@@ -1,0 +1,50 @@
+{
+  "model_id": "stab_modulador_espacial_padrao_particao1",
+  "framework": "STab",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "log",
+    "patience": 30,
+    "early_stop_metric": "val_auroc",
+    "modulador_espacial": true
+  },
+  "metrics": {
+    "ks": 0.5421004620540584,
+    "mse": 0.1341831746784951,
+    "cross_entropy": 0.42286893454420293,
+    "auroc": 0.8431734652732332,
+    "threshold": 0.5,
+    "tp": 230,
+    "tn": 1196,
+    "fp": 97,
+    "fn": 238,
+    "precision": 0.7033639143730887,
+    "recall": 0.49145299145299143,
+    "f1": 0.5786163522012578,
+    "acuracia_limiar_05": 0.8097671777399205,
+    "limiar_validacao": 0.45,
+    "acuracia_limiar_validacao": 0.8091993185689949
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "stab_modulador_espacial_padrao",
+    "particao": 1,
+    "algoritmo": "stab",
+    "familia": "STab",
+    "codificacao": "neural",
+    "transformacao": "log",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5417757464032645,
+      "auroc_validacao": 0.8433546031924647
+    },
+    "paciencia": {
+      "epocas_treinadas": 36,
+      "melhor_epoca": 6,
+      "teto_atingido": false,
+      "segundos": 15.1
+    },
+    "etapa": "J_stab_modulador_espacial"
+  }
+}

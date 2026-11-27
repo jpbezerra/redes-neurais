@@ -1,0 +1,10 @@
+novo,referencia,n,delta_ks,ic95_inf,ic95_sup,veredito
+mitra_sem_copias,mlp_busca_ampla,5,-0.009,-0.0178,-0.0002,pior
+mitra_sem_copias,stab_busca_ampla,5,-0.005,-0.0147,0.0048,ruido
+mitra_sem_copias,logistica_referencia,5,-0.0054,-0.0142,0.0033,ruido
+stab_modulador_espacial_padrao,mlp_busca_ampla,5,-0.0084,-0.017,0.0001,ruido
+stab_modulador_espacial_padrao,stab_busca_ampla,5,-0.0044,-0.0164,0.0076,ruido
+stab_modulador_espacial_padrao,logistica_referencia,5,-0.0049,-0.0159,0.0061,ruido
+stab_modulador_espacial,mlp_busca_ampla,5,-0.0042,-0.0198,0.0115,ruido
+stab_modulador_espacial,stab_busca_ampla,5,-0.0001,-0.013,0.0127,ruido
+stab_modulador_espacial,logistica_referencia,5,-0.0006,-0.016,0.0148,ruido
