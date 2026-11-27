@@ -143,7 +143,7 @@ PyTorch instalado; o treino de verdade só roda no Kaggle:
   professor (*Aula-Modelos-FT-Transformer-Stab.pdf*: Modulador Espacial de
   Canais no lugar da FFN, sem `[CLS]`, tokens achatados) é a opção
   `modulador_espacial=True`; `python -m churn_telecom.stab_modulador` treina
-  duas configurações nas 5 partições (rodada 9, ainda não executada).
+  duas configurações nas 5 partições (rodada 9, etapa J: KS 0,5395 e 0,5352, empate com o STab padrão).
 - **`models/tabpfn.py`** — wrapper do pacote `tabpfn` real (confirmado no
   smoke test). Sem curva de treino (é in-context learning, não treino por
   época).
@@ -707,3 +707,16 @@ Seguindo os mesmos padrões de `miniprojeto/mp1-cifar10` e
 por script, experimentos salvos via skill model-saver em `results/`, nada de
 jargão de sessão nos nomes (sempre descritivo), disciplina anti-vazamento
 (scaler/encoder ajustado só no treino), levas sucessivas de experimentos.
+
+**Etapa J — STab da aula (modulador espacial) e Mitra em 5 partições** (`notebooks/09_stab_modulador_mitra_kaggle.ipynb`,
+pasta `results/avaliacao_5_particoes/rodada9/`, comparações em `reports/tables/rodada9_stab_modulador_mitra_comparacoes.csv`):
+
+| Modelo | KS (5 partições) | AUROC |
+|---|---|---|
+| STab modulador espacial (hiperparâmetros da busca ampla) | 0,5395 ± 0,017 | 0,8444 |
+| STab modulador espacial (configuração padrão) | 0,5352 ± 0,019 | 0,8424 |
+| Mitra sem cópias (contexto sem duplicatas) | 0,5346 ± 0,016 | 0,8452 |
+
+- O modulador espacial **não muda nada**: Δ KS contra o STab da busca ampla = −0,0001, IC 95% [−0,013, +0,013]; contra a logística, −0,0006 (ruído).
+- O Mitra em 5 partições fica **abaixo** do MLP da busca ampla (Δ −0,009, IC [−0,018, −0,0002]) e é ruído contra STab e logística. O 0,5332 da partição 0 era sorte da divisão.
+- Nenhum modelo novo passa do teto de ~0,54; o melhor continua sendo o MLP da busca ampla (0,5436). As redes STab param muito cedo (melhor época 2–12).
