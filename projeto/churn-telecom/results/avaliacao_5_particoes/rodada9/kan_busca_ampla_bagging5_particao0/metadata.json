@@ -1,0 +1,62 @@
+{
+  "model_id": "kan_busca_ampla_bagging5_particao0",
+  "framework": "KAN",
+  "hyperparameters": {
+    "treino": "nat",
+    "transformacao": "faixas_adiciona",
+    "hidden_width": 6,
+    "grid": 14,
+    "k": 2,
+    "lr": 0.000761458509364085,
+    "weight_decay": 2.0867080719488095e-06,
+    "batch_size": 512,
+    "scheduler": "plateau",
+    "max_grad_norm": 5.0,
+    "patience": 30,
+    "early_stop_metric": "val_auroc",
+    "n_sementes": 5
+  },
+  "metrics": {
+    "ks": 0.5120570329387035,
+    "mse": 0.13840527888523607,
+    "cross_entropy": 0.42493532187588756,
+    "auroc": 0.8384124576119936,
+    "threshold": 0.5,
+    "tp": 256,
+    "tn": 1152,
+    "fp": 141,
+    "fn": 212,
+    "precision": 0.6448362720403022,
+    "recall": 0.5470085470085471,
+    "f1": 0.5919075144508671,
+    "acuracia_limiar_05": 0.7995457126632595,
+    "limiar_validacao": 0.53,
+    "acuracia_limiar_validacao": 0.8018171493469619
+  },
+  "dataset": {
+    "rodada": "rodada9",
+    "nome_na_tabela": "kan_busca_ampla_bagging5",
+    "particao": 0,
+    "algoritmo": "kan",
+    "familia": "KAN",
+    "codificacao": "neural",
+    "transformacao": "faixas_adiciona",
+    "treino": "nat",
+    "n_linhas_treino": 3521,
+    "metricas_validacao": {
+      "ks_validacao": 0.5573127827661187,
+      "auroc_validacao": 0.8522301910646733
+    },
+    "paciencia": {
+      "iteracoes_por_semente": [
+        102,
+        63,
+        54,
+        60,
+        56
+      ],
+      "segundos": 841.0
+    },
+    "etapa": "H_bagging_sementes"
+  }
+}
