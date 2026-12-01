@@ -11,8 +11,9 @@ Repositório da disciplina de Redes Neurais (Centro de Informática - UFPE).
 │   │   ├── fase1-mlp/         # Fase 1 — MLP   (melhor resultado: 0.6135)
 │   │   ├── fase2-cnn/         # Fase 2 — CNN   (melhor resultado: 0.9554)
 │   │   └── comparativo/       # Análise MLP × CNN lado a lado
-│   └── mp2-lstm-bitcoin/     # Mini-projeto 2 — LSTM para prever o preço do Bitcoin
-└── projeto/             # Projeto final da disciplina
+│   └── mp2-lstm-bitcoin/     # Mini-projeto 2 — LSTM para prever o preço do Bitcoin (concluído)
+└── projeto/                  # Projeto final da disciplina
+    └── churn-telecom/        # Previsão de churn em telecom (melhor KS: 0,5436)
 ```
 
 Cada pasta de projeto/fase tem seu próprio `README.md` com instruções específicas
@@ -33,11 +34,36 @@ A convolução valeu **+34,2 pontos percentuais**, uma redução de 88,5% na tax
 de erro. A análise lado a lado está em
 [`miniprojeto/mp1-cifar10/comparativo/`](miniprojeto/mp1-cifar10/comparativo/).
 
-## Mini-projeto 2 (Bitcoin) — em desenvolvimento
+## Mini-projeto 2 (Bitcoin) — resultado
 
-Previsão do preço do Bitcoin com **LSTM**, de dezembro de 2014 a maio de 2018,
-com 80% dos registros para treino e 20% para teste. Ver
-[`miniprojeto/mp2-lstm-bitcoin/`](miniprojeto/mp2-lstm-bitcoin/).
+Previsão do Bitcoin com **LSTM** (base do tutorial, 2014–2018, e base do
+professor, 2017–2023, com divisão temporal 80/20). O achado principal é
+entender por que nenhum modelo acerta: a série se aproxima de um passeio
+aleatório.
+
+- **Regressão (log-retorno):** melhor RMSE US$ 606,5 contra US$ 607,9 do
+  baseline ingênuo; POCID entre 48% e 54%.
+- **Direção (sobe/desce, alvo corrigido):** 48,7% contra 53,8% da classe
+  majoritária. Walk-forward, horizontes maiores, abstenção e GAN como data
+  augmentation ficam todos dentro do ruído.
+- Os 72–73% de acurácia iniciais vinham de um bug no alvo, documentado e
+  corrigido.
+
+Ver [`miniprojeto/mp2-lstm-bitcoin/`](miniprojeto/mp2-lstm-bitcoin/).
+
+## Projeto final (churn em telecom) — resultado
+
+Previsão de churn no dataset Telco Customer Churn (7.043 clientes), avaliada
+por **KS** em 5 partições. Foram 9 rodadas de experimentos (baselines,
+Optuna, engenharia de features, MLP, XGBoost, CatBoost, TabPFN, KAN, STab,
+Mitra, ensembles e bagging de sementes).
+
+- **Melhor modelo: MLP da busca ampla, KS 0,5436**; a regressão logística
+  chega a 0,540.
+- Nenhum modelo passa do teto de ~0,54: as diferenças entre os melhores
+  algoritmos ficam dentro do ruído entre partições.
+
+Ver [`projeto/churn-telecom/`](projeto/churn-telecom/).
 
 ## Convenções gerais
 
